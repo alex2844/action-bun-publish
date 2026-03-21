@@ -1,7 +1,18 @@
 {
 	"name": "bun-monopub",
 	"version": "1.0.0",
-	"description": "Monorepo publish tool for Bun & Node-RED",
+	"description": "Blazing fast monorepo publish tool for Bun & Node-RED",
+	"keywords": [
+		"bun",
+		"publish",
+		"monorepo",
+		"workspaces",
+		"node-red",
+		"npm",
+		"release",
+		"github-action",
+		"deployment"
+	],
 	"bin": {
 		"bun-monopub": "./action.js"
 	},
