@@ -1,0 +1,44 @@
+name: 'Bun Publish Action'
+description: 'Bumps versions, packs with Bun, publishes to NPM (supports OIDC/Provenance) and optionally pings Node-RED'
+author: 'Alex Smith'
+branding:
+  icon: 'package'
+  color: 'red'
+
+inputs:
+  version:
+    description: 'Target version. Reads from root package.json if empty.'
+    required: false
+    default: ''
+  access:
+    description: 'NPM package access (public or restricted)'
+    required: false
+    default: 'public'
+  keep-tarballs:
+    description: 'Keep generated .tgz files after publish (true/false)'
+    required: false
+    default: 'true'
+  registry-url:
+    description: 'NPM Registry URL'
+    required: false
+    default: 'https://registry.npmjs.org'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node/NPM
+      uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        registry-url: ${{ inputs.registry-url }}
+
+    - name: 'Setup Bun'
+      uses: oven-sh/setup-bun@v2
+
+    - name: 'Run Publish Script'
+      shell: 'bash'
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_ACCESS: ${{ inputs.access }}
+        INPUT_KEEP_TARBALLS: ${{ inputs.keep-tarballs }}
+      run: bun ${{ github.action_path }}/action.js
