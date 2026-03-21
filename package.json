@@ -1,0 +1,28 @@
+{
+	"name": "bun-publish",
+	"version": "1.0.0",
+	"description": "Monorepo publish tool for Bun & Node-RED",
+	"bin": {
+		"bun-publish": "./action.js"
+	},
+	"scripts": {
+		"test": "tsc -p ./tsconfig.json",
+		"start": "bun ./action.js"
+	},
+	"files": [
+		"action.js"
+	],
+	"dependencies": {
+		"bun": "^1.1.0"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.3.10",
+		"@types/node": "^25.5.0",
+		"typescript": "^5.9.3"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/alex2844/action-bun-publish.git"
+	}
+}
