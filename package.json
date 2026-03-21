@@ -1,9 +1,9 @@
 {
-	"name": "bun-publish",
+	"name": "bun-monopub",
 	"version": "1.0.0",
 	"description": "Monorepo publish tool for Bun & Node-RED",
 	"bin": {
-		"bun-publish": "./action.js"
+		"bun-monopub": "./action.js"
 	},
 	"scripts": {
 		"test": "tsc -p ./tsconfig.json",
@@ -23,6 +23,6 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/alex2844/action-bun-publish.git"
+		"url": "git+https://github.com/alex2844/action-bun-monopub.git"
 	}
 }

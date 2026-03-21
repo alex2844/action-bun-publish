@@ -1,4 +1,4 @@
-name: 'Bun Publish Action'
+name: 'Bun Monopub Action'
 description: 'Bumps versions, packs with Bun, publishes to NPM (supports OIDC/Provenance) and optionally pings Node-RED'
 author: 'Alex Smith'
 branding:

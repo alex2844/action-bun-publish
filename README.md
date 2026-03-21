@@ -1,6 +1,6 @@
-# 📦 bun-publish
+# 📦 bun-monopub
 
-[![npm version](https://img.shields.io/npm/v/bun-publish.svg)](https://npmjs.org/package/bun-publish)
+[![npm version](https://img.shields.io/npm/v/bun-monopub.svg)](https://npmjs.org/package/bun-monopub)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A blazing fast, lightweight monorepo publish tool (requires only the
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Publish Packages
-        uses: alex2844/action-bun-publish@v1
+        uses: alex2844/action-bun-monopub@v1
         with:
           version: ${{ github.ref_name }}
         env:
@@ -83,20 +83,20 @@ securely. It will automatically open your browser for WebAuthn/2FA checks.
 ### Run on the fly
 
 ```bash
-bunx bun-publish 1.2.3
+bunx bun-monopub 1.2.3
 ```
 
 ### Install globally
 
 ```bash
-bun install -g bun-publish
-bun-publish 1.2.3 --access public
+bun install -g bun-monopub
+bun-monopub 1.2.3 --access public
 ```
 
 ### CLI Options
 
 ```text
-Usage: bun-publish [version] [options]
+Usage: bun-monopub [version] [options]
 
 Arguments:
   version              Target version (e.g. 1.2.3).

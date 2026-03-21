@@ -1,6 +1,6 @@
-# 📦 bun-publish
+# 📦 bun-monopub
 
-[![npm version](https://img.shields.io/npm/v/bun-publish.svg)](https://npmjs.org/package/bun-publish)
+[![npm version](https://img.shields.io/npm/v/bun-monopub.svg)](https://npmjs.org/package/bun-monopub)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Невероятно быстрый и минималистичный инструмент для публикации
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Publish Packages
-        uses: alex2844/action-bun-publish@v1
+        uses: alex2844/action-bun-monopub@v1
         with:
           version: ${{ github.ref_name }}
         env:
@@ -85,22 +85,22 @@ jobs:
 ### Запуск на лету
 
 ```bash
-bunx bun-publish 1.2.3
+bunx bun-monopub 1.2.3
 ```
 
 ### Глобальная установка
 
 ```bash
-bun install -g bun-publish
-bun-publish 1.2.3 --access public
+bun install -g bun-monopub
+bun-monopub 1.2.3 --access public
 ```
 
 ### Флаги CLI
 
 ```text
-Usage: bun-publish [version] [options]
+Использование: bun-monopub [version] [options]
 
-Arguments:
+Аргументы:
   version              Целевая версия (например, 1.2.3).
                        Если пусто, берется из переменной INPUT_VERSION
                        или из корневого package.json.

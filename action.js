@@ -30,7 +30,7 @@ let keepTarballs = false;
 
 function printHelp() {
 	const helpText = [
-		'Usage: bun-publish [version] [options]',
+		'Usage: bun-monopub [version] [options]',
 		'',
 		'Arguments:',
 		'  version              Target version (e.g. 1.2.3).',
@@ -43,8 +43,8 @@ function printHelp() {
 		'  -v, --version        Show CLI version',
 		'',
 		'Examples:',
-		'  bun-publish          Uses version from package.json or GH Action env',
-		'  bun-publish 1.2.3    Bumps all packages to 1.2.3 and publishes'
+		'  bun-monopub          Uses version from package.json or GH Action env',
+		'  bun-monopub 1.2.3    Bumps all packages to 1.2.3 and publishes'
 	];
 	console.log(helpText.join("\n"));
 	process.exit(0);
