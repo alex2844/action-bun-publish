@@ -201,12 +201,15 @@ async function publishPackage(pkg, targetVersion, access = 'public') {
 	}
 
 	console.log('   - 📦 Packing (bun pm pack)...');
-	const tarballName = await $`bun pm pack --quiet`.cwd(pkg.dir).text();
-	const tarballPath = path.join(pkg.dir, tarballName.trim());
+	const packOutput = await $`bun pm pack --quiet`.cwd(pkg.dir).text();
+	const tarballName = packOutput.split(/\r?\n/).map(line => line.trim()).find(line => line.endsWith('.tgz'));
 
-	if (!tarballPath)
-		throw new Error(`Tarball not found in directory ${pkg.dir}`);
+	if (!tarballName) {
+		console.error('Raw pack output:', packOutput);
+		throw new Error(`Failed to extract .tgz filename from pack output in ${pkg.dir}`);
+	}
 
+	const tarballPath = path.join(pkg.dir, tarballName);
 	generatedTarballs.push(tarballPath);
 
 	console.log(`   - 🚀 Publishing ${tarballPath} to NPM (access: ${access})...`);
